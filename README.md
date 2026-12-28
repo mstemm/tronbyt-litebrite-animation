@@ -7,6 +7,16 @@ color at a time, then holds the finished picture for a few seconds.
 There are six pictures: rainbow, sailboat, rocket, flower, fish and winter. The app
 supports both 64x32 and 128x64 (2x) displays.
 
+![The rainbow picture filling in peg by peg](docs/images/animation.webp)
+
+## Pictures
+
+| | |
+| :---: | :---: |
+| ![Rainbow](docs/images/rainbow.webp)<br>Rainbow | ![Sailboat](docs/images/sailboat.webp)<br>Sailboat |
+| ![Rocket](docs/images/rocket.webp)<br>Rocket | ![Flower](docs/images/flower.webp)<br>Flower |
+| ![Fish](docs/images/fish.webp)<br>Fish | ![Winter](docs/images/winter.webp)<br>Winter |
+
 ## Install
 
 1. Get the app zip: run `make dist`, or download it from a tag's run of the
@@ -34,11 +44,12 @@ Render to a file, with an optional picture and `--2x`:
 pixlet render . picture=rocket --2x -o rocket.webp
 ```
 
-| Command      | What it does                                         |
-| ------------ | ---------------------------------------------------- |
-| `make test`  | Runs the unit tests at 1x and 2x                     |
-| `make dist`  | Builds `dist/lite-brite-<version>.zip` for uploading |
-| `make clean` | Removes `build/` and `dist/`                         |
+| Command       | What it does                                         |
+| ------------- | ---------------------------------------------------- |
+| `make test`   | Runs the unit tests at 1x and 2x                     |
+| `make dist`   | Builds `dist/lite-brite-<version>.zip` for uploading |
+| `make images` | Regenerates the images in this README                |
+| `make clean`  | Removes `build/` and `dist/`                         |
 
 The version comes from `git describe`; override it with `make dist VERSION=v1.2.3`.
 
@@ -63,7 +74,9 @@ characters, one character per peg. It then appears in the settings automatically
 | `.`       | Empty hole |
 
 Odd rows are drawn half a peg to the right, like the holes on a real board. Run
-`make test` to check the new picture's size and colors.
+`make test` to check the new picture's size and colors. To show it in this README,
+add its name to `PICTURES` in the [Makefile](Makefile), run `make images`, and add
+it to the [Pictures](#pictures) table.
 
 ### CI
 
