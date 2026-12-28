@@ -1,0 +1,9 @@
+---
+id: lite-brite
+name: Lite Brite
+summary: Pegs light up one by one
+desc: Each showing picks one of six pictures and fills it in peg by peg.
+author: Custom
+fileName: lite_brite.star
+packageName: litebrite
+supports2x: true
