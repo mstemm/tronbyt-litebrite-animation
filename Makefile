@@ -7,7 +7,10 @@ DIST_FILES := $(APP) manifest.yaml LICENSE
 # Tags may contain slashes; file names may not.
 ZIP := dist/lite-brite-$(subst /,-,$(VERSION)).zip
 
-.PHONY: all test dist clean
+# Pictures shown in the README.
+PICTURES := rainbow sailboat rocket flower fish winter
+
+.PHONY: all test dist images clean
 
 all: test
 
@@ -27,6 +30,17 @@ dist:
 	mkdir -p dist
 	rm -f "$(ZIP)"
 	zip -X "$(ZIP)" $(DIST_FILES)
+
+# Regenerates the README images; run after changing a picture.
+images:
+	rm -rf build/images
+	mkdir -p build/images docs/images
+	sed 's/^def main(/def app_main(/' $(APP) > build/images/$(APP)
+	cp docs/still.star manifest.yaml build/images/
+	set -e; for p in $(PICTURES); do \
+		$(PIXLET) render build/images picture=$$p --2x -m 4 -o docs/images/$$p.webp; \
+	done
+	$(PIXLET) render . picture=rainbow --2x -m 4 -o docs/images/animation.webp
 
 clean:
 	rm -rf build dist
