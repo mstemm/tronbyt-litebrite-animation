@@ -19,8 +19,9 @@ supports both 64x32 and 128x64 (2x) displays.
 
 ## Install
 
-1. Get the app zip: run `make dist`, or download it from a tag's run of the
-   **Dist** workflow on the repository's Actions tab.
+1. Download the `lite-brite-<version>.zip` file from the
+   [latest release](https://github.com/mstemm/tronbyt-litebrite-animation/releases/latest),
+   or build it with `make dist`.
 2. In the Tronbyt web interface, upload the zip as a custom app.
 3. Add the app to your device.
 
@@ -81,8 +82,8 @@ it to the [Pictures](#pictures) table.
 ### CI
 
 - Every pull request runs `make test`.
-- Every pushed tag runs `make test`, then `make dist`, and saves the zip as a
-  workflow artifact.
+- Every pushed tag runs `make test`, then `make dist`, and creates a GitHub release
+  with the zip attached.
 
 ## License
 
